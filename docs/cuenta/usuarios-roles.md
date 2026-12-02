@@ -33,9 +33,9 @@ Los permisos son acumulativos: cada rol puede hacer lo del anterior más lo suyo
 
 #### Diferencias dentro de la operación
 
-- **Empleado**: ingresa órdenes y cambia estados; carga y edita productos, salvo la condición, y no puede pasarlos a perdido ni robado; da de alta clientes, pero sin tocar la comisión; ve la caja de su tienda y agrega movimientos, sin poder descargarla; ve y paga comisiones; gestiona mantenimientos.
+- **Empleado**: ingresa órdenes y cambia estados; carga y edita productos, salvo la condición, y no puede pasarlos a perdido ni robado; da de alta clientes, pero sin tocar la comisión; ve la caja de su tienda y agrega movimientos, sin poder descargarla; ve las comisiones, pero no las paga; gestiona mantenimientos.
 - **Encargado**: todo lo anterior, y además puede **descargar** la caja, tocar la **comisión** de un cliente, y gestionar vales y promociones.
-- **Administrador**: todo lo anterior sin la restricción de tiendas, más la configuración del sistema.
+- **Administrador**: todo lo anterior sin la restricción de tiendas, más el pago de comisiones y la configuración del sistema.
 ### Permisos por usuario
 
 Debajo del rol hay un bloque **Permisos** que se pre-marca según el rol y se puede ajustar persona por persona. Hoy el permiso disponible es:

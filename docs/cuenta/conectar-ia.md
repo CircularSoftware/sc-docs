@@ -6,7 +6,8 @@ type: Guía
 aliases: conectar claude, conectar chatgpt, conexiones ia, inteligencia artificial,
   preguntarle a la ia por mi tienda, mcp, chat gpt no ve mis datos, ia no encuentra
   mis productos, conectar claude code, chatgpt no conecta, claude no ve mis datos,
-  la ia dejó de funcionar, conector apagado, add custom connector
+  la ia dejó de funcionar, conector apagado, add custom connector, conectar codex,
+  codex no ve mis datos, codex mcp login, codex no usa la conexión
 ---
 
 # Conectar tu tienda a Claude o ChatGPT
@@ -73,11 +74,12 @@ Si en lugar de la dirección ves el aviso *El conector está apagado para esta t
 | **Claude** | Agrega un conector personalizado y pega la dirección, con los pasos de abajo. |
 | **Claude Code** | Ejecuta el comando que aparece en pantalla, con los pasos de abajo. |
 | **ChatGPT** | Se agrega como servidor MCP personalizado, con los pasos de abajo. |
+| **Codex** | Ejecuta los dos comandos que aparecen en pantalla, con los pasos de abajo. |
 | **Cualquier otra app compatible** | Si la app admite conectores MCP con autenticación OAuth, usa la misma dirección. |
 
 El paso de ingresar con tu usuario del backoffice es el que autoriza la conexión: la app no entra con una clave aparte, entra como tú.
 
-#### Pasos para Claude
+#### Pasos para Claude (web y escritorio)
 
 Esto se hace en la computadora, desde claude.ai o la aplicación de escritorio de Claude.
 
@@ -117,11 +119,25 @@ Esto se hace desde ChatGPT en la computadora, no desde la aplicación del teléf
 !!! tip "Tip"
     Los nombres son los de ChatGPT en español, con el inglés entre paréntesis por si usas ChatGPT en inglés. Si los menús no coinciden, es porque ChatGPT cambió su pantalla: busca la opción para agregar un servidor MCP propio.
 
+#### Pasos para Codex
+
+En la terminal, ejecuta los dos comandos que aparecen en **Conexiones IA**, uno después del otro. El primero ya trae la dirección de tu tienda y tienen esta forma:
+
+```bash
+codex mcp add circular --url https://<dominio-de-tu-tienda>/mcp
+codex mcp login circular
+```
+
+El segundo te lleva al ingreso de Software Circular: entra con tu usuario del backoffice y acepta el acceso.
+
+!!! warning "Atención"
+    Después de ingresar, **cierra Codex del todo y ábrelo de nuevo**. Si no, las conversaciones que ya tenías abiertas siguen sin poder usar la conexión.
+
 ### Aceptar el acceso
 
 Cuando ingresas con tu usuario, Software Circular te muestra qué **App** pide acceso, la **Dirección que va a recibir los datos**, la **Tienda** y el **Usuario**.
 
-Antes de hacer clic en **Permitir acceso**, revisa que esa dirección sea de la app que estás conectando: claude.ai para Claude y chatgpt.com para ChatGPT. En Claude Code es una dirección `localhost`, de tu propia computadora. Si no la reconoces, o no fuiste tú quien empezó la conexión, haz clic en **Cancelar**.
+Antes de hacer clic en **Permitir acceso**, revisa que esa dirección sea de la app que estás conectando: [claude.ai](http://claude.ai/) para Claude y [chatgpt.com](http://chatgpt.com/) para ChatGPT. En Claude Code y en Codex es una dirección de tu propia computadora, como `localhost` o `127.0.0.1`. Si no la reconoces, o no fuiste tú quien empezó la conexión, haz clic en **Cancelar**.
 
 ### Probar la conexión
 
@@ -162,6 +178,7 @@ La conexión se corta, y hay que repetir el ingreso desde la app, en estos casos
 | Claude no te deja agregar el conector | El plan gratuito admite un solo conector propio: quita el que no uses. En Team y Enterprise, solo un Owner de la organización puede agregarlo. |
 | La app responde sin usar tus datos | Revisa que la conexión esté activa en esa conversación: en Claude, desde **+ › Connectors**; en ChatGPT, escribiendo **@** y eligiéndola. |
 | Funcionaba y dejó de funcionar | Mira la lista de cuándo hay que volver a conectar, más arriba. Lo más común es un cambio de contraseña: vuelve a ingresar desde la app. |
+| Codex no usa la conexión después de ingresar | Cierra Codex del todo y ábrelo de nuevo. Una conversación que ya estaba abierta antes de ingresar no usa la conexión. |
 | Dice que no tiene permiso para ver algo | La app ve lo mismo que el administrador que la conectó. Si ese usuario no tiene acceso a esa información en el sistema, la app tampoco. |
 
-<p class="doc-aliases" markdown>Términos relacionados: conectar claude, conectar chatgpt, conexiones ia, inteligencia artificial, preguntarle a la ia por mi tienda, mcp, chat gpt no ve mis datos, ia no encuentra mis productos, conectar claude code, chatgpt no conecta, claude no ve mis datos, la ia dejó de funcionar, conector apagado, add custom connector</p>
+<p class="doc-aliases" markdown>Términos relacionados: conectar claude, conectar chatgpt, conexiones ia, inteligencia artificial, preguntarle a la ia por mi tienda, mcp, chat gpt no ve mis datos, ia no encuentra mis productos, conectar claude code, chatgpt no conecta, claude no ve mis datos, la ia dejó de funcionar, conector apagado, add custom connector, conectar codex, codex no ve mis datos, codex mcp login, codex no usa la conexión</p>

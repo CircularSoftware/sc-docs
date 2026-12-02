@@ -40,7 +40,7 @@ Arriba de la lista tienes el resumen — **Total pendiente**, **Total pagada** y
 
 ### Registrar el pago
 
-Haz clic en **pagar** para pagar todas las que están para abonar, o marca algunas y haz clic en **pagar seleccionado**. Se abre la ventana **Pagar Comisiones Pendientes** con el detalle de cada comisión y el **TOTAL** a abonar.
+Haz clic en **pagar** para pagar todas las que están para abonar, o marca algunas y haz clic en **pagar seleccionado**. Pagar comisiones es solo para usuarios con rol **Administrador**: con otro rol, la lista se ve igual pero sin el botón **pagar** ni las casillas para marcar. Se abre la ventana **Pagar Comisiones Pendientes** con el detalle de cada comisión y el **TOTAL** a abonar.
 
 Elige la forma de **Pago**:
 

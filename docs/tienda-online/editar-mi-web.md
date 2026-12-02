@@ -49,7 +49,7 @@ Lo que editas en **Secciones** **no sale al aire hasta que lo publicas**. Mientr
 ![Diseño › Sitio: los colores del pie de página (Fondo, Texto e íconos y Línea), independientes de los del encabezado](/assets/editar-mi-web/87f96914dc5e.webp)
 
 !!! warning "Atención"
-    Lo que cambias en **Identidad**, **Encabezado** y **Sitio** se ve en tu tienda apenas tocas **Guardar y publicar**, en la barra de abajo del panel. Esa barra aparece solo cuando la pestaña tiene cambios sin guardar; en **Sitio**, al lado, está **Descartar**. Estos cambios no pasan por el borrador, por **publicar** ni por el historial de versiones. En **Secciones** no hay botón: los cambios van al borrador y se ven al publicar, salvo el **Banner**, que se guarda solo y se ve en tu sitio enseguida.
+    Lo que cambias en **Identidad**, **Encabezado** y **Sitio** sale a tu tienda cuando tocas **Guardar y publicar**, en la barra de abajo del panel, y puede tardar hasta un minuto en verse. Esa barra aparece solo cuando la pestaña tiene cambios sin guardar; en **Sitio**, al lado, está **Descartar**. Estos cambios no pasan por el borrador, por **publicar** ni por el historial de versiones. En **Secciones** no hay botón: los cambios van al borrador y se ven al publicar, salvo el **Banner**, que se guarda solo y puede tardar hasta un minuto en verse en tu sitio, sin pasar por publicar.
 
 ### Qué secciones puedes agregar
 
@@ -76,7 +76,7 @@ Con **Agregar sección** eliges entre estas:
 
 ### Qué pasa después
 
-Al publicar, los cambios quedan en tu tienda al instante y la versión anterior pasa al historial, así que siempre se puede volver atrás.
+Al publicar, los cambios pueden tardar hasta un minuto en verse en tu tienda, y la versión anterior pasa al historial, así que siempre se puede volver atrás.
 
 !!! tip "Tip"
     **Términos y condiciones**, **Tiendas** y **Sostenibilidad** vienen apagadas. Editarlas no las muestra: quedan en borrador. La primera vez que las publicas con contenido, se encienden y aparecen en tu tienda. Si después quieres ocultar una, apágala en **Páginas**: volver a publicarla no la enciende de nuevo.
