@@ -11,7 +11,9 @@ aliases: cómo integro Biller, facturación electrónica, qué es Biller, access
   biller, plan grande biller, qué plan necesito en biller, verificar conexión biller,
   código de sucursal, tienda sin verificar, no existe CAE para el tipo de comprobantes,
   CAE e-Ticket, régimen monotributo biller, biller no acepta este token, encender
-  facturación biller
+  facturación biller, comisión por venta de, texto antes del nombre del producto,
+  cambiar el concepto del comprobante de comisión, qué dice la línea del comprobante
+  al dueño
 ---
 
 # Conectar la facturación electrónica (Biller)
@@ -44,12 +46,13 @@ Si tus tiendas son de la misma empresa en Biller, puedes cargar el mismo token e
 
 ### 2. Define cuándo se emite cada comprobante
 
-Esto se configura en la misma pantalla, **Configuración › Facturación electrónica**. En **Sistema fiscal** vas a ver tu país, **Uruguay (Biller)**, y debajo el bloque **Disparadores de emisión** con tres opciones.
+Esto se configura en la misma pantalla, **Configuración › Facturación electrónica**. En **Sistema fiscal** vas a ver tu país, **Uruguay (Biller)**, y debajo el bloque **Disparadores de emisión** con estas opciones.
 
 | Ajuste | Qué define |
 | --- | --- |
 | **Comprobante de venta** | Se emite al finalizar la orden. Una orden no puede finalizar con saldo pendiente, así que el total ya es definitivo. |
 | **Comprobante por la comisión del local** | Es el segundo comprobante de una venta de terceros: lo que se queda el local, emitido a nombre de la dueña del producto. Puedes emitirlo **cuando se le paga al dueño** o **al finalizar la orden**. |
+| **Texto antes del nombre del producto** | Opcional. Va delante del nombre de cada producto en el comprobante por la comisión del local: con «Comisión por venta de», la línea dice «Comisión por venta de Vestido negro». Si lo dejas vacío, cada línea dice solo el nombre del producto. Admite hasta 40 caracteres; si el nombre del producto es muy largo, Biller recorta el final del nombre. |
 | **Alquileres** | Como el total de un alquiler puede cambiar hasta cerrarse, la opción **por pago** evita facturar un total que todavía no es definitivo. |
 
 Haz clic en **Guardar**.
@@ -109,4 +112,4 @@ Lo emitido y lo que falló lo ves en **Dinero › Facturación**, con el estado 
 !!! tip "Tip"
     ¿Tu tienda factura en Argentina? El circuito es otro y se configura desde tu panel. Mira [Conectar la facturación electrónica en Argentina (ARCA)](../facturacion/conectar-arca.md).
 
-<p class="doc-aliases" markdown>Términos relacionados: cómo integro Biller, facturación electrónica, qué es Biller, access token de biller, id de sucursal, empezar a facturar, dónde cargo el token de biller, no encuentro donde poner biller, cuándo se emite la factura, disparadores de emisión, facturar la comisión del local, facturar alquileres, CFE uruguay, crear api token en biller, api tokens, ajustes sucursales biller, id de sucursal biller, plan de biller, plan grande biller, qué plan necesito en biller, verificar conexión biller, código de sucursal, tienda sin verificar, no existe CAE para el tipo de comprobantes, CAE e-Ticket, régimen monotributo biller, biller no acepta este token, encender facturación biller</p>
+<p class="doc-aliases" markdown>Términos relacionados: cómo integro Biller, facturación electrónica, qué es Biller, access token de biller, id de sucursal, empezar a facturar, dónde cargo el token de biller, no encuentro donde poner biller, cuándo se emite la factura, disparadores de emisión, facturar la comisión del local, facturar alquileres, CFE uruguay, crear api token en biller, api tokens, ajustes sucursales biller, id de sucursal biller, plan de biller, plan grande biller, qué plan necesito en biller, verificar conexión biller, código de sucursal, tienda sin verificar, no existe CAE para el tipo de comprobantes, CAE e-Ticket, régimen monotributo biller, biller no acepta este token, encender facturación biller, comisión por venta de, texto antes del nombre del producto, cambiar el concepto del comprobante de comisión, qué dice la línea del comprobante al dueño</p>
