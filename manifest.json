@@ -1,5 +1,5 @@
 {
-  "count": 66,
+  "count": 67,
   "pages": {
     "3bf44bec-0592-810d-9188-cdae58aeaf20": {
       "path": "facturacion/conectar-biller.md",
@@ -274,6 +274,10 @@
     "42244bec-0592-818b-9cc4-e8f481739ee9": {
       "path": "ventas/seccion-envios.md",
       "slug": "seccion-envios"
+    },
+    "42b44bec-0592-8188-a7f3-fc97c6832732": {
+      "path": "catalogo/cargar-productos-por-video.md",
+      "slug": "cargar-productos-por-video"
     }
   }
 }
