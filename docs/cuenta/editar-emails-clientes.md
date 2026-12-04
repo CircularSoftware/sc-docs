@@ -114,6 +114,7 @@ Llegan al email de tu tienda, no a un cliente, y salen solo si la tienda tiene u
 | --- | --- |
 | **Invitación al back office** | Con el enlace para elegir la contraseña: cuando se crea la tienda con su primer administrador, y cuando Software Circular reenvía la invitación o restablece la contraseña. Se envía siempre. |
 | **Usuario nuevo del back office** | Cuando un administrador crea un usuario desde **Usuarios**: le dice dónde entrar y con qué usuario, sin la contraseña. Mira [Untitled](usuarios-roles.md). |
+| **Recuperar contraseña del back office** | Cuando alguien toca **Olvidé mi contraseña** al ingresar al panel y escribe el email de un usuario activo de tu tienda: le llega el enlace para elegir una contraseña nueva. Se envía siempre. |
 
 ### Cómo se edita un email
 
@@ -185,7 +186,7 @@ El interruptor **Se envía** decide si ese correo sale o no. Al lado, el signo d
 !!! warning "Atención"
     Piensa dos veces antes de apagar **Recuperar contraseña**: si lo haces, tus clientes se quedan sin forma de recuperar su cuenta.
 
-**Enlace a los pedidos**, **Confirmar uso de vale** e **Invitación al back office** no se pueden apagar: sin ellos quien los espera no puede seguir. En lugar del interruptor muestran **Siempre se envía**, y sus textos se editan como los de cualquier otro email.
+**Enlace a los pedidos**, **Confirmar uso de vale**, **Invitación al back office** y **Recuperar contraseña del back office** no se pueden apagar: sin ellos quien los espera no puede seguir. En lugar del interruptor muestran **Siempre se envía**, y sus textos se editan como los de cualquier otro email.
 
 ### Probarlo antes de que lo reciba un cliente
 

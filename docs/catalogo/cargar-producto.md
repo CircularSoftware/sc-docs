@@ -42,9 +42,11 @@ Ingresa a **Productos** en el menú lateral y haz clic en **Nuevo Producto**, ar
 
 ### Propiedad
 
-**Proveedor original** — quién trajo la prenda. Al elegirlo, el sistema lo deja también como propietario actual.
+**Proveedor original** — quién trajo la prenda. Al elegirlo, el sistema lo deja también como propietario actual, salvo que tu tienda no trabaje con consignación.
 
 **Propietario actual** — **Tienda** si la mercadería es tuya, o **Cliente** si es de una persona. Con **Cliente** aparece **Seleccionar cliente**, para indicar de quién es, y **Comisión especial**, que te permite usar en esta prenda un porcentaje distinto al que tiene configurado esa persona.
+
+El propietario actual viene en **Cliente**. Si tu tienda tiene apagado **Trabajo con consignación**, en **Configuración › Comisiones y vales**, viene en **Tienda**, y en cada producto puedes cambiarlo a **Cliente**.
 
 ![Bloque de Propiedad con proveedor y propietario actual](/assets/cargar-producto/aecb2c91a35f.webp)
 
