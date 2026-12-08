@@ -10,7 +10,8 @@ aliases: cargar por video, carga por video, filmar las prendas, grabar un video 
   tramo, cortar acá, terminá esta prenda, no se detectaron prendas, falló el tramo,
   no se pudo subir, de quién son las prendas, prendas de la tienda, proveedor del
   video, varios proveedores en un video, prerremito en el video, se entendió mal la
-  marca, falta categoría, falta condición
+  marca, falta categoría, falta condición, borrador sin foto, el producto quedó sin
+  fotos
 ---
 
 # Cargar productos por video desde el celular
@@ -132,6 +133,7 @@ En **Productos › Borradores** hay tres pestañas: **Pendientes**, **Archivados
 - **Solo aparecen proveedores y marcas en uso.** Una clienta que solo compra no sale en la búsqueda. El video no crea clientes: cargala antes como proveedora.
 - **Aprobar tiene 5 segundos para deshacerse.** Pasado ese tiempo el producto queda creado, y un producto no se elimina. Archivar se puede deshacer siempre.
 - **El producto nace sin publicar en la web.** Queda para vender en el local, con las fotos del borrador. Publicalo después, cuando lo revises.
+- **Las fotos llegan unos segundos después que el borrador.** Mientras el tramo dice **Procesando**, sus borradores ya pueden aparecer en **Productos › Borradores**, todavía sin foto. Esperá a que el tramo diga **Listo** para aprobarlos: un borrador aprobado antes de que lleguen sus fotos crea el producto sin ellas.
 - **El precio solo se toma si lo decís o se ve en la etiqueta.** Si no, el producto queda en estado **Sin precio** hasta que se lo cargues.
 - **Cada tramo usa créditos, aunque tenga una sola prenda.** Aprovechá los 120 segundos y cortá entre prendas. Un tramo que falla no usa créditos.
 - **No salgas de la pantalla mientras grabás.** Si cambiás de app o se bloquea el teléfono, la grabación se pausa (**La grabación se pausó al salir de la app. Lo grabado se guardó.**). Tocá **Seguir grabando**.
@@ -144,4 +146,4 @@ En **Productos › Borradores** hay tres pestañas: **Pendientes**, **Archivados
 
 Cada borrador aprobado es un producto como cualquier otro: está en **Productos**, a nombre de su dueño, y con su prerremito si lo tenía. Para completarlo, ponerle precio o publicarlo, mirá [Cargar un producto nuevo](cargar-producto.md).
 
-<p class="doc-aliases" markdown>Términos relacionados: cargar por video, carga por video, filmar las prendas, grabar un video de la ropa, cargar productos hablando, cargar muchas prendas rápido, borradores, revisar borradores, aprobar borrador, no aparece cargar por video, no veo los borradores, sin créditos, no alcanzan los créditos, te quedan créditos, cuántos créditos usa, tramo, cortar acá, terminá esta prenda, no se detectaron prendas, falló el tramo, no se pudo subir, de quién son las prendas, prendas de la tienda, proveedor del video, varios proveedores en un video, prerremito en el video, se entendió mal la marca, falta categoría, falta condición</p>
+<p class="doc-aliases" markdown>Términos relacionados: cargar por video, carga por video, filmar las prendas, grabar un video de la ropa, cargar productos hablando, cargar muchas prendas rápido, borradores, revisar borradores, aprobar borrador, no aparece cargar por video, no veo los borradores, sin créditos, no alcanzan los créditos, te quedan créditos, cuántos créditos usa, tramo, cortar acá, terminá esta prenda, no se detectaron prendas, falló el tramo, no se pudo subir, de quién son las prendas, prendas de la tienda, proveedor del video, varios proveedores en un video, prerremito en el video, se entendió mal la marca, falta categoría, falta condición, borrador sin foto, el producto quedó sin fotos</p>
