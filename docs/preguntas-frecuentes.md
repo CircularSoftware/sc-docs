@@ -205,7 +205,7 @@ Respuestas rápidas a las dudas más comunes. Tocá una pregunta para ver la res
 
     - **En la orden**, el bloque de facturación electrónica muestra el estado y el detalle del error.
     - **En Dinero › Facturación**, el listado de todos los comprobantes, con su estado, su tipo y el detalle del error de cada uno. Se puede filtrar por **Solo errores** y por rango de fechas, y bajar todo con **Descargar reporte de facturación**.
-    Los estados que vas a ver son **Facturado**, **Pendiente de Facturación**, **Facturando**, **Reintentando**, **Error**, **Falló definitivamente** y **Omitido**.
+    Los estados que vas a ver son **Facturado**, **Pendiente de Facturación**, **Facturando**, **Reintentando**, **Error**, **Falló definitivamente**, **Envío interrumpido: revisar en el proveedor** y **Omitido**.
 
     ### Cómo resolverlo
 
@@ -220,6 +220,17 @@ Respuestas rápidas a las dudas más comunes. Tocá una pregunta para ver la res
 
     !!! warning "Atención"
         Si el error dice que **Biller ya tiene al dueño de estos productos como contacto de cuenta ajena**, con el mismo documento pero otro tipo de documento o nombre, el dato a corregir está en Biller, no en la ficha: corrige ese contacto en Biller con los datos que manda la facturación y luego usa **Reintentar facturación**. Revisa también que la proveedora no esté cargada dos veces con el mismo documento.
+
+    ### Cuando dice **Envío interrumpido: revisar en el proveedor**
+
+    Si facturas con Biller, un comprobante puede quedar con este estado: su envío a Biller se cortó a mitad de camino y no se sabe si Biller llegó a emitirlo. Ese comprobante no se vuelve a enviar solo, y **Reintentar facturación** lo saltea, para no emitir una factura duplicada. Lo decide una persona con rol **Encargado** o superior.
+
+    1. Entra a **Dinero › Facturación** y abre el comprobante (aparece también con el filtro **Solo errores**). En la orden, el bloque de facturación te avisa que hay que abrirlo.
+    1. Busca ese comprobante en Biller.
+    1. Si está en Biller, completa en **Se emitió** el **Id en Biller**, la **Serie** y el **Número** como figuran allí, y toca **Marcar como emitido**. El id es el número al final de la dirección de la página del comprobante en Biller.
+    1. Si no está en Biller, toca **Enviar de nuevo** y confirma con **Sí, enviar de nuevo**.
+    !!! warning "Atención"
+        Usa **Enviar de nuevo** solo si verificaste en Biller que el comprobante no existe: si sí se emitió, enviarlo de nuevo genera una factura duplicada.
 
     ### Cuando la orden dice **No aplica**
 
@@ -254,7 +265,7 @@ Respuestas rápidas a las dudas más comunes. Tocá una pregunta para ver la res
     Una vez reintentado y emitido, el comprobante aparece con estado **Facturado** y su número, tanto en la orden como en el listado de facturación. Si después de corregir los datos sigue dando error, escríbenos con el ID de la orden: hay casos que se resuelven de nuestro lado.
 
     Para entender qué comprobantes genera cada venta, mira [Cómo se factura al vender y al pagar comisiones](facturacion/como-se-factura.md).
-    <p class="doc-aliases" markdown>Términos relacionados: facturación electrónica error, no me sale la factura para imprimir, notas de crédito de más, no aparece el comprobante, cuenta ajena con IVA, reintentar facturación, cómo reproceso una factura, descargar reporte de facturación, comprobante omitido, falta documento del proveedor, falló definitivamente</p>
+    <p class="doc-aliases" markdown>Términos relacionados: facturación electrónica error, no me sale la factura para imprimir, notas de crédito de más, no aparece el comprobante, cuenta ajena con IVA, reintentar facturación, cómo reproceso una factura, descargar reporte de facturación, comprobante omitido, falta documento del proveedor, falló definitivamente, envío interrumpido, revisar en el proveedor, no sé si se emitió la factura, marcar como emitido, enviar de nuevo</p>
 
 ## Primeros pasos
 
