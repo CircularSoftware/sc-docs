@@ -66,7 +66,8 @@ Al tocar **Terminar** ves la lista de **Tramos** con el estado de cada uno.
 
 | El celular dice | Qué significa | Qué hacer |
 | --- | --- | --- |
-| **Esperando para subir** / **Subiendo …%** | El tramo está en el teléfono y todavía no llegó. | Dejá la pantalla abierta hasta que suba. |
+| **Esperando para subir** / **Subiendo …%** | El tramo está en el teléfono y todavía no llegó. | Dejá la pantalla abierta hasta que suba. Si no lo querés, tocá **Descartar** mientras espera: el video se borra del teléfono y no se sube. |
+| **El video no está en este teléfono** | El tramo empezó a subirse, pero su video no está en este celular: se grabó en otro o se descartó acá. | Si lo grabaste en otro celular, abrí la lista de tramos en ese. Si no, grabalo de nuevo. |
 | **En cola** / **Procesando** | El tramo llegó y se están buscando las prendas. | Esperá. Podés seguir grabando. |
 | **Listo: … prendas** | Hay un borrador por cada prenda detectada. | Tocá **Revisar … borradores**. |
 | **Listo: no se detectaron prendas** | En ese tramo no se reconoció ninguna prenda. | Grabalo de nuevo, con la prenda bien a la vista y diciendo qué es. |
