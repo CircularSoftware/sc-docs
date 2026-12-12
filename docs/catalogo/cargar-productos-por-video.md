@@ -11,7 +11,8 @@ aliases: cargar por video, carga por video, filmar las prendas, grabar un video 
   no se pudo subir, de quién son las prendas, prendas de la tienda, proveedor del
   video, varios proveedores en un video, prerremito en el video, se entendió mal la
   marca, falta categoría, falta condición, borrador sin foto, el producto quedó sin
-  fotos
+  fotos, quitar un tramo, borrar un tramo de la lista, el video pesa, video muy pesado,
+  cuándo se grabó
 ---
 
 # Cargar productos por video desde el celular
@@ -73,8 +74,11 @@ Al tocar **Terminar** ves la lista de **Tramos** con el estado de cada uno.
 | **Listo: no se detectaron prendas** | En ese tramo no se reconoció ninguna prenda. | Grabalo de nuevo, con la prenda bien a la vista y diciendo qué es. |
 | **Sin créditos: se procesa cuando haya** | El tramo subió, pero no alcanzan los créditos. | Pedí créditos a Software Circular y después tocá **Reintentar**. El video no se pierde. |
 | **No se pudo subir** | Falló la conexión. | Tocá **Reintentar**. Si no lo querés, **Descartar**. |
+| **No se pudo subir: el video pesa … MB. Probá con Wi-Fi o elegí uno más liviano.** | El video que elegiste de la galería es pesado y no terminó de subir. | Conectate a Wi-Fi y tocá **Reintentar**, o **Descartar** y elegí un video más liviano. |
 | **No se pudo subir: no se aceptó este tramo** | El panel rechazó ese tramo. | Tocá **Descartar** y grabalo de nuevo. |
 | **Falló** (con el motivo: no llegó el video, el video llegó incompleto, tardó demasiado, no se pudo procesar…) | El tramo no se pudo convertir en borradores. No usó créditos. | Tocá **Reintentar**. Si dice **grabalo de nuevo**, grabalo otra vez. |
+
+Cada tramo muestra el día y la hora en que se grabó. Un tramo que ya no cambia (**Listo**, **Falló**, **Sin créditos** o **El video no está en este teléfono**) tiene **Quitar**: lo saca de la lista de este celular, después de confirmar. Los borradores que dejó no se borran, y los demás tramos conservan su número. Un tramo **En cola** o **Procesando** no se puede quitar.
 
 Desde esa lista, **Grabar más** sigue la misma grabación (misma tienda, mismo prerremito y mismo dueño) y **Empezar otra grabación** arranca una nueva, sin prerremito y con las prendas a nombre de la tienda.
 
@@ -147,4 +151,4 @@ En **Productos › Borradores** hay tres pestañas: **Pendientes**, **Archivados
 
 Cada borrador aprobado es un producto como cualquier otro: está en **Productos**, a nombre de su dueño, y con su prerremito si lo tenía. Para completarlo, ponerle precio o publicarlo, mirá [Cargar un producto nuevo](cargar-producto.md).
 
-<p class="doc-aliases" markdown>Términos relacionados: cargar por video, carga por video, filmar las prendas, grabar un video de la ropa, cargar productos hablando, cargar muchas prendas rápido, borradores, revisar borradores, aprobar borrador, no aparece cargar por video, no veo los borradores, sin créditos, no alcanzan los créditos, te quedan créditos, cuántos créditos usa, tramo, cortar acá, terminá esta prenda, no se detectaron prendas, falló el tramo, no se pudo subir, de quién son las prendas, prendas de la tienda, proveedor del video, varios proveedores en un video, prerremito en el video, se entendió mal la marca, falta categoría, falta condición, borrador sin foto, el producto quedó sin fotos</p>
+<p class="doc-aliases" markdown>Términos relacionados: cargar por video, carga por video, filmar las prendas, grabar un video de la ropa, cargar productos hablando, cargar muchas prendas rápido, borradores, revisar borradores, aprobar borrador, no aparece cargar por video, no veo los borradores, sin créditos, no alcanzan los créditos, te quedan créditos, cuántos créditos usa, tramo, cortar acá, terminá esta prenda, no se detectaron prendas, falló el tramo, no se pudo subir, de quién son las prendas, prendas de la tienda, proveedor del video, varios proveedores en un video, prerremito en el video, se entendió mal la marca, falta categoría, falta condición, borrador sin foto, el producto quedó sin fotos, quitar un tramo, borrar un tramo de la lista, el video pesa, video muy pesado, cuándo se grabó</p>
