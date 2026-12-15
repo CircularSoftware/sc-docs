@@ -71,9 +71,11 @@
      cuentan términos a medio escribir ("alq", "alqu", "alquil"). El buscador del
      hero escribe en este mismo input, así que escucharlo cubre los dos.
 
-     Los resultados los llena un worker (asíncrono), así que un 0 puede ser
-     "todavía no llegaron": por eso, si da 0, se vuelve a contar 600 ms después
-     antes de mandar el evento. */
+     Los resultados los llena un worker que además baja el índice la primera vez
+     que alguien busca. Si todavía no cargó, contar daría 0 y la tabla de "lo que
+     nadie encuentra" se llenaría de búsquedas que sí tenían resultado, que es
+     justo lo que no queremos medir mal. Por eso un 0 no se da por bueno de una:
+     se reintenta hasta 4 s antes de mandarlo. */
   function contarResultados() {
     var items = document.querySelectorAll(".md-search-result__item");
     var n = 0;
@@ -97,6 +99,27 @@
 
     var timer = null;
     var ultimo = "";
+    // Sube con cada tecla: una espera que arrancó para un término viejo se
+    // descarta sola cuando la persona siguió escribiendo.
+    var gen = 0;
+
+    var mandarCuandoHayaResultados = function (mio, termino, intentos) {
+      if (mio !== gen) return;
+      var n = contarResultados();
+      if (n === 0 && intentos < 12) {
+        setTimeout(function () {
+          mandarCuandoHayaResultados(mio, termino, intentos + 1);
+        }, 300);
+        return;
+      }
+      ultimo = termino;
+      posthog.capture("busqueda_ayuda", {
+        termino: termino,
+        resultados: n,
+        sin_resultados: n === 0,
+        ruta: location.pathname,
+      });
+    };
 
     // Dos eventos a propósito: Material escucha keyup, y el buscador del hero
     // reenvía lo tecleado al input real con un keyup sintético (sin "input").
@@ -104,22 +127,13 @@
     // evitan que se duplique el evento.
     var alTeclear = function () {
       clearTimeout(timer);
+      gen++;
       var termino = input.value.trim().toLowerCase().slice(0, 80);
       if (termino.length < 3 || termino === ultimo) return;
 
+      var mio = gen;
       timer = setTimeout(function () {
-        var n = contarResultados();
-        var mandar = function (resultados) {
-          ultimo = termino;
-          posthog.capture("busqueda_ayuda", {
-            termino: termino,
-            resultados: resultados,
-            sin_resultados: resultados === 0,
-            ruta: location.pathname,
-          });
-        };
-        if (n > 0) mandar(n);
-        else setTimeout(function () { mandar(contarResultados()); }, 600);
+        mandarCuandoHayaResultados(mio, termino, 0);
       }, 1200);
     };
 
