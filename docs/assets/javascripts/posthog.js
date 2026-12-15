@@ -60,4 +60,70 @@
       titulo: document.title,
     });
   });
+
+  /* Qué busca la gente en el buscador, y si encuentra algo.
+
+     Es lo que dice qué artículo falta escribir: un término que se busca seguido
+     y vuelve vacío es un agujero de la documentación, y eso no se ve en las
+     lecturas (si no existe el artículo, nadie lo abre).
+
+     El evento sale 1,2 s después de la última tecla, no por tecla, así no se
+     cuentan términos a medio escribir ("alq", "alqu", "alquil"). El buscador del
+     hero escribe en este mismo input, así que escucharlo cubre los dos.
+
+     Los resultados los llena un worker (asíncrono), así que un 0 puede ser
+     "todavía no llegaron": por eso, si da 0, se vuelve a contar 600 ms después
+     antes de mandar el evento. */
+  function contarResultados() {
+    var items = document.querySelectorAll(".md-search-result__item");
+    var n = 0;
+    items.forEach(function (item) {
+      var a = item.querySelector(".md-search-result__link");
+      if (!a) return;
+      // La portada indexa las tarjetas de categoría y aparece en casi toda
+      // búsqueda sin aportar nada; el hero ya la esconde, acá tampoco cuenta.
+      var ruta = new URL(a.getAttribute("href"), location.href).pathname;
+      if (ruta !== "/" && !ruta.endsWith("/index.html")) n++;
+    });
+    return n;
+  }
+
+  document$.subscribe(function () {
+    var input = document.querySelector(".md-search__input");
+    // El input del header sobrevive a la navegación instantánea: se enlaza una
+    // sola vez por sesión, no una vez por artículo visto.
+    if (!input || input.dataset.phBusqueda) return;
+    input.dataset.phBusqueda = "1";
+
+    var timer = null;
+    var ultimo = "";
+
+    // Dos eventos a propósito: Material escucha keyup, y el buscador del hero
+    // reenvía lo tecleado al input real con un keyup sintético (sin "input").
+    // Escuchar los dos cubre el header y la portada; el debounce y `ultimo`
+    // evitan que se duplique el evento.
+    var alTeclear = function () {
+      clearTimeout(timer);
+      var termino = input.value.trim().toLowerCase().slice(0, 80);
+      if (termino.length < 3 || termino === ultimo) return;
+
+      timer = setTimeout(function () {
+        var n = contarResultados();
+        var mandar = function (resultados) {
+          ultimo = termino;
+          posthog.capture("busqueda_ayuda", {
+            termino: termino,
+            resultados: resultados,
+            sin_resultados: resultados === 0,
+            ruta: location.pathname,
+          });
+        };
+        if (n > 0) mandar(n);
+        else setTimeout(function () { mandar(contarResultados()); }, 600);
+      }, 1200);
+    };
+
+    input.addEventListener("input", alTeclear);
+    input.addEventListener("keyup", alTeclear);
+  });
 })();
