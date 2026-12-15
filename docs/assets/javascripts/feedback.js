@@ -41,6 +41,16 @@ document$.subscribe(function () {
       settle(value);
       try { localStorage.setItem(key, value); } catch (e) { /* modo privado */ }
 
+      // El voto también va a PostHog, para poder cruzarlo con las visitas del
+      // artículo en un mismo dashboard. La planilla sigue siendo el registro de
+      // los votos; esto es solo para medir. Si PostHog no cargó, no pasa nada.
+      try {
+        if (window.posthog && window.posthog.capture) {
+          // `ruta` es lo que trae el $pathname de los pageviews: con eso se cruza.
+          window.posthog.capture("voto_articulo", { articulo: page, ruta: location.pathname, voto: value });
+        }
+      } catch (e) { /* la analítica nunca rompe la página */ }
+
       if (!endpoint) return;
       var payload = JSON.stringify({
         page: page,
