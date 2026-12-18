@@ -42,7 +42,7 @@ Esto es lo más importante para entender el resto de la guía, porque casi todo 
 
 ### Los cuatro eventos que tu tienda publica sola
 
-Apenas pegas el código del contenedor en el backoffice, tu tienda empieza a publicar estos cuatro eventos. No hay nada que activar.
+Apenas pegas el código del contenedor en el backoffice y lo publicas, tu tienda empieza a publicar estos cuatro eventos. No hay nada que activar.
 
 | Evento | Cuándo se dispara | Qué lleva |
 | --- | --- | --- |
@@ -99,7 +99,8 @@ Si ya hiciste la guía de Google Analytics, este paso ya está: usa el mismo con
 1. Haz clic en la pestaña **SEO**.
 1. Baja hasta el recuadro **Medir las visitas de tu tienda**.
 1. En el campo **ID de Google Tag Manager**, pega el código que empieza con `GTM-`.
-1. Haz clic en **Guardar**. Tiene que aparecer el mensaje *"Configuración guardada correctamente."*
+1. Haz clic en **Guardar**. Tiene que aparecer el mensaje *"Cambios guardados. Los del sitio se ven en tu tienda cuando publicás."*
+1. Haz clic en **Publicar**, en la barra de arriba de la página. Guardar deja el código en el borrador de tu sitio: hasta que publicas, la tienda no lo usa.
 !!! warning "Atención"
     Si en vez del código pegas el bloque de instalación entero, el campo te avisa: *"Parece que pegaste el código de instalación completo. Pegá sólo el ID: GTM-…"*, y te dice cuál es el que sirve. Copia ese y guarda. Y cuidado con el otro código parecido: el que empieza con `G-` es de Google Analytics y **no va en ese campo**.
 
@@ -279,7 +280,7 @@ Casi todos estos problemas son silenciosos: no hay mensaje de error, simplemente
 
 **Qué pasa:** o falta el código en el backoffice, o tu navegador está bloqueando el píxel. Una extensión (uBlock, AdBlock, Ghostery, el escudo de Brave, algunos antivirus) lo bloquea antes de que salga, y desde Meta se ve idéntico a *"no está instalado"*.
 
-**Cómo se arregla:** revisa en **Configuración › Ajustes de la tienda › SEO** que el campo tenga tu código `GTM-`. Si está, prueba en una ventana **con las extensiones desactivadas**, en otro navegador, o desde el teléfono con datos móviles.
+**Cómo se arregla:** revisa en **Configuración › Ajustes de la tienda › SEO** que el campo tenga tu código `GTM-` y que la barra de arriba de la página no diga **Cambios sin publicar**: si lo dice, toca **Publicar**. Si está publicado, prueba en una ventana **con las extensiones desactivadas**, en otro navegador, o desde el teléfono con datos móviles.
 
 #### 4. El evento llega a Meta "sin parámetros"
 
@@ -376,7 +377,7 @@ Sí. El evento de compra sale igual cuando la orden queda confirmada, aunque el 
 Acceso a tu contenedor de Google Tag Manager y a tu cuenta de Meta Business. De Circular no necesita nada más que el código del contenedor puesto en el backoffice, y eso lo haces tú en dos minutos con el Paso 2.
 
 **¿Cómo apago todo?**
-Entra a **Configuración › Ajustes de la tienda › SEO**, borra el contenido del campo *ID de Google Tag Manager* y guarda. Se apaga el contenedor entero: Meta, Analytics y cualquier otra etiqueta que tengas.
+Entra a **Configuración › Ajustes de la tienda › SEO**, borra el contenido del campo *ID de Google Tag Manager*, guarda y toca **Publicar**. Se apaga el contenedor entero: Meta, Analytics y cualquier otra etiqueta que tengas.
 
 **¿Tiene costo?**
 Google Tag Manager y el píxel de Meta son gratuitos. Lo que se paga son los anuncios.

@@ -4,7 +4,9 @@ slug: gestionar-clientes
 order: 20
 type: Guía
 aliases: buscar un cliente, editar datos de un cliente, exportar clientes a excel,
-  dar de baja un cliente, reenviar email de activación, ver compras de un cliente
+  dar de baja un cliente, reenviar email de activación, ver compras de un cliente,
+  esta cuenta está desactivada, un cliente no puede entrar a la web, volver a activar
+  un cliente
 ---
 
 # Buscar, editar y exportar clientes
@@ -21,4 +23,7 @@ Desde **Clientes** administras la ficha completa de cada cliente.
 !!! tip "Tip"
     Si un cliente se registró en la web y quedó "Pendiente de activación", puedes reenviarle el email de activación desde su ficha. Si sabes que es esa persona, también puedes activarlo tú con "Activar": en ese caso, para entrar a la web tiene que tocar "Olvidé mi contraseña" y crear una nueva. "Activar" también está para un cliente "Registrado en el backoffice".
 
-<p class="doc-aliases" markdown>Términos relacionados: buscar un cliente, editar datos de un cliente, exportar clientes a excel, dar de baja un cliente, reenviar email de activación, ver compras de un cliente</p>
+!!! tip "Tip"
+    Un cliente desactivado no puede entrar a tu tienda online, ni con contraseña ni con Google. Al intentarlo ve el aviso *Esta cuenta está desactivada. Contactá a la tienda para volver a activarla.* Si te escribe por eso, búscalo en **Clientes** y usa **Activar**.
+
+<p class="doc-aliases" markdown>Términos relacionados: buscar un cliente, editar datos de un cliente, exportar clientes a excel, dar de baja un cliente, reenviar email de activación, ver compras de un cliente, esta cuenta está desactivada, un cliente no puede entrar a la web, volver a activar un cliente</p>

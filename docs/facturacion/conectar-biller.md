@@ -34,7 +34,7 @@ Primero busca en Biller los datos que vas a cargar, y después cárgalos en tu p
 
 1. Ten a mano el **RUT** de la empresa: son 12 dígitos.
 1. En tu panel, entra a **Configuración › Facturación electrónica**. En **Sistema fiscal** tiene que figurar **Uruguay (Biller)**.
-1. Baja hasta la tarjeta **Conexión con Biller**, al final de la página. Ahí aparece cada una de tus tiendas, con su estado.
+1. Baja hasta la tarjeta **Conexión con Biller**, al final de la página. Ahí aparece cada una de tus tiendas, con su estado, y al final una fila **Web**, que es opcional (mira **Tener en cuenta**).
 1. En la tienda que quieres conectar, completa **Token de Biller**, **Código de sucursal**, **RUT de la empresa** y **Régimen**. Si no sabes si facturas como **Régimen general (IVA tasa básica)** o como **Monotributo / IVA mínimo**, deja **Detectar al verificar**.
 1. Toca **Guardar**, el botón de esa tienda dentro de la tarjeta. Al guardar se verifica la conexión: le preguntamos a Biller qué comprobantes puedes emitir, sin emitir ninguno, y configuramos el CAE solos. Si todo da bien, ves **Conexión verificada** y la tienda queda **Verificada**.
 1. Repite los pasos 6 y 7 con cada tienda que vaya a facturar.
@@ -99,6 +99,7 @@ Después de verificar, debajo de la tienda ves la lista de comprobantes que pued
 - Para desconectar una tienda, toca **Quitar** y confirma con **Quitar la conexión**. La tienda deja de facturar y se borra su token.
 ### Tener en cuenta
 
+- **La fila Web es solo para los extras de las órdenes web.** Si la completas, el envío, los depósitos, los conceptos y los mantenimientos de las órdenes web se facturan con esa sucursal. Los productos se facturan siempre con la sucursal de su tienda. Si la dejas sin conectar, esos extras se facturan como hasta el momento.
 - **El token no se vuelve a mostrar.** Después de guardarlo solo ves sus últimos cuatro caracteres. Si lo pierdes, genera uno nuevo en Biller.
 - **La tarjeta de Biller guarda por su cuenta.** El **Guardar** de cada tienda y el interruptor **Facturar las ventas con Biller** se guardan al tocarlos. Los disparadores de emisión, en cambio, se guardan con el **Guardar** de arriba de la página.
 - **Si Biller rechaza un comprobante por el CAE**, volvemos a verificar esa tienda y te llega un mail que dice qué hacer. La orden no se reintenta sola: cuando esté resuelto, abre la orden y toca **Reintentar facturación**. El reintento usa los datos de Biller que la tienda tiene en ese momento.

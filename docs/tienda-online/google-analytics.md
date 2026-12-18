@@ -75,10 +75,11 @@ en un lugar seguro.
 1. Busca el campo que dice **"ID de Google Tag Manager"**.
 1. Pega ahí el código que empieza con **`GTM-`** que copiaste en el Paso 1.
 1. Haz clic en **Guardar**.
+1. Haz clic en **Publicar**, en la barra de arriba de la página. Guardar deja el código en el borrador de tu sitio: hasta que publicas, la tienda no lo usa.
 ✅ **Al terminar este paso:** tu tienda ya está conectada a Tag Manager. Todavía
 falta enlazar el tablero de Analytics para empezar a ver datos.
 
-> Si algún día quieres dejar de medir, vuelve a este campo, bórralo y guarda.
+> Si algún día quieres dejar de medir, vuelve a este campo, bórralo, guarda y publica.
 
 ---
 
@@ -162,8 +163,8 @@ Cuántas personas entran, qué páginas y productos miran, desde qué país y
 dispositivo, y por qué medio llegaron (Google, redes sociales, enlaces, etc.).
 
 **Ya pasó un rato y no veo nada en Tiempo real.**
-Revisa tres cosas: (1) que en el backoffice hayas pegado el código `GTM-` y
-guardado; (2) que en Tag Manager hayas apretado **Publicar** (Paso 5); (3) que
+Revisa tres cosas: (1) que en el backoffice hayas pegado el código `GTM-`,
+guardado y publicado (Paso 2); (2) que en Tag Manager hayas apretado **Publicar** (Paso 5); (3) que
 en el Paso 4 hayas pegado bien el código `G-`. Si tienes un bloqueador de
 publicidad activo en tu navegador, puede ocultar tu propia visita: prueba desde
 el teléfono con datos móviles.
@@ -174,6 +175,6 @@ sin tener que tocar de nuevo el backoffice.
 
 **¿Cómo desactivo la medición?**
 Entra al backoffice, en **Configuración › Ajustes de la tienda › SEO**, borra el código del campo
-"ID de Google Tag Manager" y guarda.
+"ID de Google Tag Manager", guarda y toca **Publicar**.
 
 <p class="doc-aliases" markdown>Términos relacionados: como instalar google analytics, google tag manager, google analytics</p>

@@ -52,7 +52,7 @@ Este campo es el que hay que pensar dos veces:
 
 | Opción | Qué hace | Cuándo usarla |
 | --- | --- | --- |
-| **Sí** | La comisión del proveedor se calcula sobre el precio ya rebajado. | Descuentos comerciales normales, donde el costo se comparte. |
+| **Sí** | La comisión del proveedor se calcula sobre el precio ya rebajado. Si el descuento es del 100%, no se genera ninguna comisión. | Descuentos comerciales normales, donde el costo se comparte. |
 | **No** | El proveedor cobra su comisión sobre el precio original. | Cuando el descuento es una decisión tuya y no corresponde que lo absorba la persona dueña de la prenda — por ejemplo un 100% a una influencer que viene a hacer contenido. |
 
 !!! note "Nota"

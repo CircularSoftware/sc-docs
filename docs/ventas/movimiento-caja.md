@@ -33,7 +33,7 @@ Puedes filtrar por rango de fechas, tipo de movimiento, local y medio de pago, y
 
 1. Entra a **pagos → movimiento de caja**.
 1. Haz clic en **Nuevo Movimiento**.
-1. Elige la **Tienda** del movimiento: es la caja de la que entra o sale el dinero, y es obligatoria.
+1. Elige la **Tienda** del movimiento: es la caja de la que entra o sale el dinero, y es obligatoria. Para la caja de tu tienda online, elige **Web**: aparece si eres Administrador o si tu usuario tiene el canal **Web**.
 1. Carga un ingreso con el concepto "saldo inicial".
 ### Notas importantes
 

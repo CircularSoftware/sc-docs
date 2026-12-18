@@ -73,6 +73,7 @@ Con el feed activado, la tarjeta muestra la **URL del feed** y tres botones:
 
 - **Cuida la URL como una contraseña.** Quien la tenga puede descargar tu catálogo. Si se la pasaste a alguien que ya no debería tenerla, toca **Regenerar URL**.
 - **Después de regenerar, pega la URL nueva en Meta y en Google.** La anterior deja de funcionar enseguida, y hasta que la cambies no reciben tu catálogo.
+- **Si conectas tu propio dominio, copia la URL de nuevo.** Cuando el dominio queda activo, la URL del feed empieza con él, igual que los links de los productos: pega la nueva en Meta y en Google. Mira [Conectar tu propio dominio](conectar-dominio.md).
 - **Las prendas vendidas salen solas, pero no al instante.** El feed se actualiza cada 15 minutos, y Meta y Google lo leen cada cierto tiempo, según cómo lo hayas programado ahí. Por un rato un anuncio puede seguir mostrando una prenda que ya vendiste.
 - **Las prendas se informan como usadas, salvo las nuevas.** Un producto con condición **Nuevo** va como nuevo; todos los demás, como usados, que es lo que corresponde a una tienda de segunda mano.
 - **Si la tarjeta dice que tu tienda todavía no tiene una dirección web configurada**, no se puede activar: escríbenos y la configuramos.

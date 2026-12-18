@@ -34,7 +34,7 @@ Para que el precio anterior aparezca tachado, crea la promoción así:
 1. En **Promociones**, haz clic en **Nueva promoción**.
 1. En **Tipo**, elige **Campaña**. Un **Cupón** no cambia el precio publicado, porque el descuento se aplica cuando el cliente ingresa el código.
 1. En **Aplica a**, elige **Producto**.
-1. En **Locales que aplica**, activa tu tienda web. Si también activas un local físico, el descuento se aplica en las ventas de ese local.
+1. En **Locales que aplica**, activa **Web (la tienda online y sus órdenes)**. Si también activas un local físico, el descuento se aplica en las ventas de ese local.
 1. En **Criterios de producto**, elige las prendas por **Categorías**, **Tags** o **Marcas**.
 1. Completa el descuento y las fechas, y guarda.
 Durante las fechas de la campaña, las prendas que cumplen el criterio muestran el precio rebajado en la web. Al terminar, vuelven a su precio normal sin que tengas que hacer nada.

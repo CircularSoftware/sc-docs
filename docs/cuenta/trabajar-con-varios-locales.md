@@ -18,6 +18,9 @@ Abajo de todo en el menú lateral, debajo de tu nombre de usuario, está el sele
 
 - **Todas las tiendas**, siempre primero. Es la vista sin acotar: cada listado muestra todo lo que tu usuario puede ver.
 - Debajo, cada una de tus tiendas.
+- Al final, **Web**: las órdenes, la caja y las comisiones de tu tienda online y, en **Productos**, las prendas publicadas en la web. La ven los Administradores y los usuarios con el canal **Web**.
+Las ventas de la web se cuentan en **Web**, aunque la prenda salga de uno de tus locales. Si eliges un local, ahí solo ves las órdenes web que ese local tiene que preparar o entregar.
+
 Al elegir una, los listados pasan a mostrar solo esa. La elección queda guardada en tu sesión, así que la próxima vez que entres sigue puesta. Para volver a ver todo, elige **Todas las tiendas**.
 
 !!! danger "Importante"
@@ -40,6 +43,8 @@ Esto es lo que más confunde al principio. El selector decide **qué ves**; cada
 | Un movimiento de caja | Campo **Tienda** del movimiento. |
 | Un pago de comisiones | **Tienda desde donde se paga**. |
 | Un vale nuevo | **Quién emite el vale**. |
+
+Si tienes el canal **Web**, en los cobros de una orden ya creada, los movimientos de caja y los pagos de comisiones la lista suma **Web**, que es la caja de tu tienda online.
 
 En todos los casos el sistema lo aclara con la misma frase: *a esta caja entra la plata*. Aunque tengas el selector puesto en una tienda, cada operación te sigue pidiendo la suya. Lo único que hace el selector ahí es proponerla: al cobrar una orden ya creada, el campo **Tienda** de la ventana de pago viene con la tienda del selector, y la puedes cambiar antes de confirmar.
 

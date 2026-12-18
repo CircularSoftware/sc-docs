@@ -33,7 +33,7 @@ En **vales** están todos los emitidos. Al abrir uno vas a ver:
 - **Cliente** — a nombre de quién está.
 - **Estado** — **Activo** mientras no se haya usado, **Canjeado** si ya se usó o se cambió por dinero, **Expirado** si pasó su fecha de vencimiento y **Cancelado** si se anuló. Los tres últimos son finales.
 - **Monto**
-- **Dónde se puede usar** — en qué tiendas se puede aplicar. Si está vacío, vale en todas.
+- **Dónde se puede usar** — en qué locales se puede aplicar, y si vale en la **Web**. Si está vacío, vale en todos los locales y en la web.
 - **Fecha de creación**, **Fecha vencimiento** y **Fecha de canje**
 - **Origen Vale** — de dónde salió. Por ejemplo *Excedente de orden (OR_1541)* o *Pago comisiones*.
 ![Ficha de un vale generado por una devolución](/assets/vales/6f12076f10a4.webp)

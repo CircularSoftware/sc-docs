@@ -6,12 +6,13 @@ type: Guía
 aliases: cambiar los banners, editar la página, cambiar el logo, poner el botón de
   whatsapp, formato de los banners, textos de la web, agregar una sección, qué secciones
   puedo poner, cambiar los colores de la tienda, cambiar la tipografía, portada de
-  la web, carrusel, productos destacados, lo cambié y no se ve, publicar la web, volver
-  a una versión anterior, imagen distinta en el celular, cambiar los colores del encabezado,
-  poner íconos en el menú, buscar e ingresar como íconos, banner con botones, imagen
-  con botones, sección de categorías, página de producto, editar el pie de página,
-  dónde está configuraciones, recomendaciones en el producto, cambiar los colores
-  del pie de página, color de fondo del footer
+  la web, carrusel, productos destacados, lo cambié y no se ve, guardé y no se ve
+  en la web, cambios sin publicar, descartar cambios de la web, publicar la web, volver
+  a una versión anterior, historial del sitio, imagen distinta en el celular, cambiar
+  los colores del encabezado, poner íconos en el menú, buscar e ingresar como íconos,
+  banner con botones, imagen con botones, sección de categorías, página de producto,
+  editar el pie de página, dónde está configuraciones, recomendaciones en el producto,
+  cambiar los colores del pie de página, color de fondo del footer
 ---
 
 # Editar tu web: secciones, colores y tipografía
@@ -28,11 +29,15 @@ El resto de esta guía es sobre **Diseño**, que es donde se arma la página pri
 
 ### Lo primero: borrador y publicación
 
-Lo que editas en **Secciones** **no sale al aire hasta que lo publicas**. Mientras trabajas, el editor va guardando un borrador solo, y arriba vas a ver si hay **cambios sin publicar**. Las otras tres pestañas de Diseño (**Identidad**, **Encabezado** y **Sitio**) se guardan distinto: lo explica el aviso de más abajo.
+Lo que cambias en tu sitio **no sale al aire hasta que lo publicas**. Hay un solo borrador para todo el sitio: ahí va lo que editas en **Diseño**, en **Páginas** y en las pestañas **General**, **SEO** y **Contacto y redes** de **Ajustes de la tienda**. La pestaña **Checkout** es la excepción: se aplica al guardar, sin publicar.
 
-- **Vista previa (borrador)** te muestra cómo quedaría, sin que lo vea nadie todavía.
-- **publicar** lo manda al sitio en vivo.
-- **historial** guarda las versiones publicadas y te deja **restaurar** una anterior.
+Arriba de esas tres pantallas hay una barra que dice **Cambios sin publicar**, con la lista de lo que falta publicar, o **Publicado**, si el sitio está al día. Desde ahí:
+
+- **Publicar** manda al sitio en vivo **todo lo pendiente**, no solo lo de la pantalla en la que estás.
+- **Descartar cambios** borra todo lo que no publicaste y vuelve a lo que está en línea. Te pide confirmación.
+- **Historial del sitio** guarda las versiones publicadas. Con **Volver a esta versión**, esa versión queda en línea otra vez; lo que tenías sin publicar sigue en el borrador.
+En Diseño tienes además **Vista previa**, que te muestra cómo quedaría sin que lo vea nadie todavía, e **Historial de la página**, con las versiones de la página que estás editando: **Restaurar** copia una al borrador y no cambia el sitio en línea hasta que publicas.
+
 !!! warning "Atención"
     Si editas y te vas sin publicar, el borrador te espera; pero tu tienda sigue mostrando la última versión publicada. Es el motivo más común de "lo cambié y no se ve".
 
@@ -49,7 +54,7 @@ Lo que editas en **Secciones** **no sale al aire hasta que lo publicas**. Mientr
 ![Diseño › Sitio: los colores del pie de página (Fondo, Texto e íconos y Línea), independientes de los del encabezado](/assets/editar-mi-web/87f96914dc5e.webp)
 
 !!! warning "Atención"
-    Lo que cambias en **Identidad**, **Encabezado** y **Sitio** sale a tu tienda cuando tocas **Guardar y publicar**, en la barra de abajo del panel, y puede tardar hasta un minuto en verse. Esa barra aparece solo cuando la pestaña tiene cambios sin guardar; en **Sitio**, al lado, está **Descartar**. Estos cambios no pasan por el borrador, por **publicar** ni por el historial de versiones. En **Secciones** no hay botón: los cambios van al borrador y se ven al publicar, salvo el **Banner**, que se guarda solo y puede tardar hasta un minuto en verse en tu sitio, sin pasar por publicar.
+    **Guardar no es publicar.** En **Identidad**, **Encabezado** y **Sitio**, toca **Guardar** en la barra de abajo del panel: lleva los cambios al borrador, y se ven en tu tienda recién cuando tocas **Publicar**. Esa barra aparece solo cuando la pestaña tiene cambios sin guardar; en **Sitio**, al lado, está **Descartar**. En **Secciones** no hay botón: los cambios, también los del **Banner**, se guardan solos en el borrador y se ven al publicar.
 
 ### Qué secciones puedes agregar
 
@@ -79,8 +84,8 @@ Con **Agregar sección** eliges entre estas:
 Al publicar, los cambios pueden tardar hasta un minuto en verse en tu tienda, y la versión anterior pasa al historial, así que siempre se puede volver atrás.
 
 !!! tip "Tip"
-    **Términos y condiciones**, **Tiendas** y **Sostenibilidad** vienen apagadas. Editarlas no las muestra: quedan en borrador. La primera vez que las publicas con contenido, se encienden y aparecen en tu tienda. Si después quieres ocultar una, apágala en **Páginas**: volver a publicarla no la enciende de nuevo.
+    **Términos y condiciones**, **Tiendas** y **Sostenibilidad** vienen apagadas, y publicar su contenido no las enciende. Para mostrar una, entra a **Páginas**, ponla en **Sí** en la columna **En el menú** y toca **Publicar**. Para ocultarla, ponla en **No** y publica.
 
 Ten en cuenta que las secciones **Productos destacados** y **Categorías** muestran lo que haya en tu catálogo en ese momento: si una categoría se queda sin productos publicados, deja de aparecer sola. Eso se explica en [Publicar productos en la tienda online](../tienda-online/publicar-en-web.md).
 
-<p class="doc-aliases" markdown>Términos relacionados: cambiar los banners, editar la página, cambiar el logo, poner el botón de whatsapp, formato de los banners, textos de la web, agregar una sección, qué secciones puedo poner, cambiar los colores de la tienda, cambiar la tipografía, portada de la web, carrusel, productos destacados, lo cambié y no se ve, publicar la web, volver a una versión anterior, imagen distinta en el celular, cambiar los colores del encabezado, poner íconos en el menú, buscar e ingresar como íconos, banner con botones, imagen con botones, sección de categorías, página de producto, editar el pie de página, dónde está configuraciones, recomendaciones en el producto, cambiar los colores del pie de página, color de fondo del footer</p>
+<p class="doc-aliases" markdown>Términos relacionados: cambiar los banners, editar la página, cambiar el logo, poner el botón de whatsapp, formato de los banners, textos de la web, agregar una sección, qué secciones puedo poner, cambiar los colores de la tienda, cambiar la tipografía, portada de la web, carrusel, productos destacados, lo cambié y no se ve, guardé y no se ve en la web, cambios sin publicar, descartar cambios de la web, publicar la web, volver a una versión anterior, historial del sitio, imagen distinta en el celular, cambiar los colores del encabezado, poner íconos en el menú, buscar e ingresar como íconos, banner con botones, imagen con botones, sección de categorías, página de producto, editar el pie de página, dónde está configuraciones, recomendaciones en el producto, cambiar los colores del pie de página, color de fondo del footer</p>

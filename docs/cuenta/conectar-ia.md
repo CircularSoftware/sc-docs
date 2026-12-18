@@ -19,9 +19,11 @@ Esta guía explica qué necesitas, cómo se conecta cada app, qué puede ver del
 !!! danger "Importante"
     La conexión la hace un usuario con rol **Administrador**. Cada app ve lo mismo que el administrador que la autorizó y actúa con sus permisos. Con otro rol, la app no se puede conectar: mira [Usuarios y roles](../cuenta/usuarios-roles.md).
 
-### El acceso es de solo lectura
+### Qué puede hacer la app
 
-La app puede consultar tus datos, pero **no puede crear, editar ni borrar nada**. No puede registrar una venta, cambiar un precio ni modificar un producto: solo leer y responder.
+La app siempre puede **consultar** tus datos. **Crear, editar o borrar, solo si tú lo permites** al conectarla, marcando **Permitir también que haga cambios** en la pantalla donde aceptas el acceso. Si no lo marcas, solo puede leer y responder.
+
+Aun con ese permiso, un cambio que borra algo o mueve dinero no se hace en el momento: queda como propuesta en **Configuración › Integraciones › Propuestas de agentes** hasta que un Administrador la apruebe o la rechace. Si nadie la decide en 7 días, vence.
 
 Como cada app actúa con los permisos del administrador que la conectó, ve lo mismo que esa persona ve en el sistema.
 
@@ -135,7 +137,9 @@ El segundo te lleva al ingreso de Software Circular: entra con tu usuario del ba
 
 ### Aceptar el acceso
 
-Cuando ingresas con tu usuario, Software Circular te muestra qué **App** pide acceso, la **Dirección que va a recibir los datos**, la **Tienda** y el **Usuario**.
+Cuando ingresas con tu usuario, Software Circular te muestra qué **App** pide acceso, la **Dirección que va a recibir los datos**, la **Tienda**, los **Permisos** y el **Usuario**.
+
+Si la app pide también hacer cambios, en **Permisos** aparece la casilla **Permitir también que haga cambios**, sin marcar. Márcala solo si quieres que la app pueda modificar tu tienda. Para cambiar de idea después, desconecta la app y conéctala de nuevo.
 
 Antes de hacer clic en **Permitir acceso**, revisa que esa dirección sea de la app que estás conectando: [claude.ai](http://claude.ai/) para Claude y [chatgpt.com](http://chatgpt.com/) para ChatGPT. En Claude Code y en Codex es una dirección de tu propia computadora, como `localhost` o `127.0.0.1`. Si no la reconoces, o no fuiste tú quien empezó la conexión, haz clic en **Cancelar**.
 
@@ -155,7 +159,7 @@ Desconectarla desde aquí es lo que corta el acceso. Si además quieres que deje
 
 ### Qué pasa después
 
-La app queda listada en **Apps conectadas** y puede consultar tus datos cada vez que le preguntes algo, sin pedirte que vuelvas a ingresar. Nada de lo que haga queda registrado como un movimiento de tu tienda, porque no puede modificar nada.
+La app queda listada en **Apps conectadas** y puede consultar tus datos cada vez que le preguntes algo, sin pedirte que vuelvas a ingresar. Si no le permitiste hacer cambios, no puede modificar nada en tu tienda.
 
 Si cambias los permisos del administrador que autorizó la conexión, la app pasa a ver lo mismo que vea esa persona a partir de ese momento.
 

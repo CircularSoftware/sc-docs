@@ -16,10 +16,10 @@ Puedes crear usuarios para tu equipo con distinto nivel de acceso, sin costo adi
 1. Ingresa a **Usuarios** en el menú lateral.
 1. Haz clic en **Nuevo Usuario**.
 1. Completa los **Datos del usuario** y elige el **Rol**.
-1. En **Tiendas asignadas**, marca las tiendas en las que trabaja.
+1. En **Tiendas asignadas**, marca las tiendas en las que trabaja. Si atiende las ventas de la tienda online, marca también **Web**, en **Canales**: le da las órdenes web, la caja **Web** y las comisiones de esas ventas.
 1. Revisa el bloque **Permisos** y guarda.
 !!! danger "Importante"
-    Un usuario que no es Administrador **necesita al menos una tienda asignada**: sin eso no se puede guardar. Un Administrador no se restringe: siempre opera todas las tiendas del negocio.
+    Un usuario que no es Administrador **necesita al menos una tienda asignada o el canal Web**: sin eso no se puede guardar. Un Administrador no se restringe: siempre opera todas las tiendas del negocio.
 
 ### Los tres roles
 
