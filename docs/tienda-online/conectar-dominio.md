@@ -6,7 +6,8 @@ type: Guía
 aliases: conectar mi dominio, comprarlo en godaddy, apuntar el dominio, a dónde apunto
   los DNS, delegar el dominio, sacar el softwarecircular.com.uy, google muestra la
   dirección vieja, agregar mi dominio a search console, sitemap, redirigir a mi dominio,
-  mi dominio dejó de funcionar
+  mi dominio dejó de funcionar, elegir la dirección principal, tengo dos dominios,
+  cambiar el dominio principal
 ---
 
 # Conectar tu propio dominio
@@ -28,7 +29,14 @@ En **Configuración › Dominios** ves el estado de tu dominio. Cuando dice **Ac
 - Quien entra por la dirección de Circular llega solo a la misma página en tu dominio. Los enlaces que ya compartiste siguen funcionando.
 - Los emails a tus clientes y lo que leen los buscadores usan tu dominio.
 - El panel no cambia: puedes seguir entrando por la misma dirección de siempre.
-Si tienes más de un dominio activo, la dirección principal es el primero que agregaste, y los demás llevan a ese.
+### Elegir cuál es tu dirección principal
+
+Si tienes más de un dominio activo, la dirección principal es el primero que agregaste, salvo que elijas otro. Lo puede hacer un usuario **Administrador**:
+
+1. Entra a **Configuración › Dominios**.
+1. En **Tus dominios**, busca el dominio que quieres usar. Tiene que estar en **Activo**.
+1. Toca **Usar como dirección principal**.
+Ese dominio queda marcado como **Dirección principal**, y tus otras direcciones, la de Circular incluida, llevan a él. Si deja de estar activo o lo quitas, la dirección principal pasa a ser el primero de tus otros dominios activos o, si no hay ninguno, la de Circular.
 
 ### Qué conviene hacer después
 
@@ -37,6 +45,6 @@ Si tienes más de un dominio activo, la dirección principal es el primero que a
 ### Tener en cuenta
 
 - **Tus clientes tienen que volver a iniciar sesión una vez.** Quien había ingresado en la dirección de Circular ingresa de nuevo en tu dominio.
-- **Si tu dominio deja de apuntar a tu tienda, deja de estar activo.** Lo revisamos cada hora. Si cambias el DNS o vence el certificado, el estado pasa a **Esperando DNS** o a **Certificado en curso**, y mientras tanto la tienda vuelve a funcionar en la dirección de Circular. No dejes vencer el dominio ni cambies sus registros sin avisarnos.
+- **Si tu dominio deja de apuntar a tu tienda, deja de estar activo.** Lo revisamos cada hora. Si cambias el DNS o vence el certificado, el estado pasa a **Esperando DNS** o a **Certificado en curso**, y mientras tanto la tienda vuelve a funcionar en la dirección de Circular (o en otro de tus dominios, si tienes otro activo). No dejes vencer el dominio ni cambies sus registros sin avisarnos.
 
-<p class="doc-aliases" markdown>Términos relacionados: conectar mi dominio, comprarlo en godaddy, apuntar el dominio, a dónde apunto los DNS, delegar el dominio, sacar el softwarecircular.com.uy, google muestra la dirección vieja, agregar mi dominio a search console, sitemap, redirigir a mi dominio, mi dominio dejó de funcionar</p>
+<p class="doc-aliases" markdown>Términos relacionados: conectar mi dominio, comprarlo en godaddy, apuntar el dominio, a dónde apunto los DNS, delegar el dominio, sacar el softwarecircular.com.uy, google muestra la dirección vieja, agregar mi dominio a search console, sitemap, redirigir a mi dominio, mi dominio dejó de funcionar, elegir la dirección principal, tengo dos dominios, cambiar el dominio principal</p>

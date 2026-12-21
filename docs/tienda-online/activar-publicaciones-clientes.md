@@ -49,7 +49,7 @@ Hasta que no estén todos, no puede enviar publicaciones. Los datos que carga lo
     - **Fotos**: hasta 6.
 1. Marca **Acepto los términos y condiciones de la tienda.** El link **Leer los términos** abre tu página de términos y condiciones en otra pestaña. Se pide en cada publicación y, sin marcarlo, no la puede enviar.
 1. Toca **Enviar publicación**. Una vez enviada no se puede editar, pero la puede retirar y mandar otra.
-Cada clienta puede tener hasta 5 publicaciones pendientes a la vez. Cuando la apruebas, la rechazas o le propones otro precio, le llega un mail y lo ve en **Mis publicaciones**.
+Cada clienta puede enviar todas las publicaciones que quiera, aunque tenga otras pendientes. Cuando la apruebas, la rechazas o le propones otro precio, le llega un mail y lo ve en **Mis publicaciones**.
 
 ### Cómo completa las características
 

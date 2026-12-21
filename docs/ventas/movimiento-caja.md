@@ -4,7 +4,9 @@ slug: movimiento-caja
 order: 70
 type: Guía
 aliases: abrir caja, cerrar caja, ingresar el efectivo inicial, el saldo no coincide,
-  retirar de caja, ver el total de ventas del día
+  retirar de caja, ver el total de ventas del día, conceptos de caja, crear un concepto,
+  cambiar el nombre de un concepto, borrar un concepto, filtrar la caja por concepto,
+  cuánto gasté en luz
 ---
 
 # Movimiento de caja: saldo inicial y cierre
@@ -27,7 +29,7 @@ Arriba a la derecha está el **Efectivo en caja**. Cada fila muestra fecha, desc
 
 Los medios que no son efectivo se muestran aparte, con la aclaración de que **no cambian el efectivo**. Y si las tiendas que estás viendo usan monedas distintas, el total se muestra por moneda en vez de sumarse en uno solo.
 
-Puedes filtrar por rango de fechas, tipo de movimiento, local y medio de pago, y bajar el resultado con **descargar**.
+Puedes filtrar por rango de fechas, tipo de movimiento, local, medio de pago y concepto, y bajar el resultado con **descargar**.
 
 ### Cargar el saldo inicial
 
@@ -35,6 +37,15 @@ Puedes filtrar por rango de fechas, tipo de movimiento, local y medio de pago, y
 1. Haz clic en **Nuevo Movimiento**.
 1. Elige la **Tienda** del movimiento: es la caja de la que entra o sale el dinero, y es obligatoria. Para la caja de tu tienda online, elige **Web**: aparece si eres Administrador o si tu usuario tiene el canal **Web**.
 1. Carga un ingreso con el concepto "saldo inicial".
+### Administrar los conceptos
+
+El concepto dice por qué entró o salió el dinero (por ejemplo, "Luz"). Para cambiar la lista que se ofrece al registrar un movimiento, toca **Conceptos**, arriba a la derecha de la pantalla de movimientos de caja.
+
+- **Crear:** escribe el nombre en **Nuevo concepto** y toca **Crear concepto**. No hace falta registrar un movimiento.
+- **Renombrar:** abre las acciones del concepto, elige **Renombrar**, escribe el nombre nuevo y toca **Guardar**. Los movimientos que ya lo tenían pasan a mostrar el nombre nuevo.
+- **Eliminar:** abre las acciones del concepto, elige **Eliminar** y confirma. Ya no se ofrece al registrar un movimiento, pero los movimientos que lo tienen lo conservan. Si vuelves a crear un concepto con ese nombre, se ofrece otra vez.
+Si ves el aviso *Ya hay un concepto de caja que se llama o se llamó…*, ese nombre lo usa o lo usó otro concepto: elige uno distinto. Los conceptos que usa el sistema, como el de los pagos de órdenes o el de las comisiones, no aparecen en esta lista y no se pueden cambiar.
+
 ### Notas importantes
 
 - Los medios que no son efectivo (débito, transferencia, vales) **no restan del saldo en caja**, porque ese saldo refleja el efectivo físico. Igual quedan registrados en su columna.
@@ -42,4 +53,4 @@ Puedes filtrar por rango de fechas, tipo de movimiento, local y medio de pago, y
 !!! tip "Tip"
     El total facturado de un período se ve en Órdenes, filtrando por fechas y descargando el Excel.
 
-<p class="doc-aliases" markdown>Términos relacionados: abrir caja, cerrar caja, ingresar el efectivo inicial, el saldo no coincide, retirar de caja, ver el total de ventas del día</p>
+<p class="doc-aliases" markdown>Términos relacionados: abrir caja, cerrar caja, ingresar el efectivo inicial, el saldo no coincide, retirar de caja, ver el total de ventas del día, conceptos de caja, crear un concepto, cambiar el nombre de un concepto, borrar un concepto, filtrar la caja por concepto, cuánto gasté en luz</p>

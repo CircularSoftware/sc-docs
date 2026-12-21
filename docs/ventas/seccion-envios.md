@@ -84,7 +84,7 @@ Una orden con envío muestra su etapa (por ejemplo, **Envío: por armar**) y el 
 
 - **Despachar no cambia el estado de la orden.** El envío queda **Despachado**, pero la orden sigue en el estado que tenía hasta que la marques **Entregada**.
 - **Tu tienda no le manda un email al cliente cuando despachás.** Si querés pasarle el número de seguimiento, mandáselo vos.
-- **Generá el envío en Correo Argentino una sola vez.** Si MiCorreo ya tiene un envío con el número de esa orden (por ejemplo, porque la primera vez se cortó la conexión), el formulario te avisa *MiCorreo dice que ya tiene un envío con el número de esta orden.* Entrá a MiCorreo, revisá que sea el de esta orden y tocá **Ya está en MiCorreo: registrar el envío**. El envío pasa a **Despachado** sin cargarse de nuevo en MiCorreo.
+- **Generá el envío en Correo Argentino una sola vez.** Si MiCorreo ya tiene un envío con el número de esa orden (por ejemplo, porque la primera vez se cortó la conexión), el formulario te avisa *Correo Argentino dice que ya tiene un envío con el número de esta orden.* Entrá a MiCorreo, revisá que sea el de esta orden y tocá **Ya está en Correo Argentino: registrar el envío**. El envío pasa a **Despachado** sin cargarse de nuevo en MiCorreo.
 - **Revisá el código postal antes de generar el envío.** El costo que pagó el comprador se calculó con el código postal que cotizó. Si la dirección o la sucursal son de otra zona, el costo real en Correo Argentino puede ser distinto; el formulario te lo avisa.
 - **Envíos aparece en el menú aunque tu tienda no haga envíos.** En ese caso la lista queda vacía.
 ### Qué pasa después
