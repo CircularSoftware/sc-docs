@@ -31,12 +31,32 @@ jobs:
       - name: Install build deps
         run: pip install -r requirements.txt
 
+      # The videos are not in git (.gitignore). Without this cache every run would download
+      # all of them from Notion again; with it, only the new ones.
+      - name: Restore the articles' videos
+        id: videos
+        uses: actions/cache/restore@v4
+        with:
+          path: docs/assets/videos
+          key: videos-latest
+          restore-keys: videos-
+
       - name: Sync from Notion
         id: sync
         env:
           NOTION_API_TOKEN: ${{ secrets.NOTION_API_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
         run: python scripts/sync_notion.py
+
+      - name: Save the articles' videos
+        # Also after a failed sync: the retry then downloads only what is missing.
+        if: >-
+          !cancelled() && hashFiles('docs/assets/videos/**') != '' &&
+          steps.videos.outputs.cache-matched-key != format('videos-{0}', hashFiles('docs/assets/videos/**'))
+        uses: actions/cache/save@v4
+        with:
+          path: docs/assets/videos
+          key: videos-${{ hashFiles('docs/assets/videos/**') }}
 
       # Commit the regenerated tree so git history shows exactly what editors changed
       # and a bad sync can be reverted (brief §2). No-op when nothing changed.

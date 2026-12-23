@@ -189,6 +189,17 @@ body {
   mask-image: var(--md-admonition-icon--video);
 }
 
+/* Videos (sync_notion.py `_video`): our own files and the YouTube / Vimeo players. */
+.md-typeset figure.sc-video { width: 100%; max-width: none; margin: 1.6em 0; }
+.md-typeset .sc-video video,
+.md-typeset .sc-video iframe {
+  display: block; width: 100%;
+  aspect-ratio: auto 16 / 9;  /* holds the space until the file says its own shape */
+  max-height: 80vh;           /* a phone recording stays whole on the screen */
+  border: 1px solid var(--sc-line); border-radius: .4rem;
+}
+.md-typeset .sc-video figcaption { max-width: none; margin: .5em 0 0; font-style: normal; }
+
 /* FAQ accordion (??? question): recolor from Material's default green to brand blue */
 /* Material colorea los cuatro bordes con su verde; solo el izquierdo es el acento. */
 .md-typeset .admonition.question,

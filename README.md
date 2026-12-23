@@ -47,6 +47,7 @@ real articles and query logs.
 python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 cp .env.example .env          # fill in NOTION_API_TOKEN
 ./.venv/bin/python tests/test_convert.py     # offline unit tests
+node --test tests/videos_function.test.mjs   # the function that serves the videos (Node 22+)
 ./.venv/bin/python scripts/sync_notion.py    # Notion -> docs/
 ./.venv/bin/mkdocs serve                     # preview at http://127.0.0.1:8000
 ```
@@ -66,8 +67,15 @@ python scripts/emit_cloudflare.py
   image files are content-addressed on the *unsigned* URL so signatures don't churn diffs.
 - **Images** are downloaded and rehosted under `docs/assets/<slug>/` (Notion URLs expire
   in ~1h).
+- **Videos** uploaded to Notion are rehosted under `docs/assets/videos/<slug>.<hash>.<ext>`, for the
+  same reason. They are **not committed** (the repo is public and never forgets a file): the
+  workflow keeps them in its cache and downloads only the new ones. So a local build shows them
+  only after a local sync. A YouTube or Vimeo link becomes their player.
+  `functions/assets/videos/` serves them in parts, which Pages does not do and Safari needs to
+  play a video; `wrangler pages deploy` publishes it with the site.
 - **Sanity gates** (exit 2, refuse to publish): duplicate slug, empty published body,
-  a changed slug on an existing page, or a >20% drop in article count.
+  a changed slug on an existing page, a >20% drop in article count, or an image or video that
+  could not be rehosted (a video over 25 MB counts: Cloudflare Pages refuses the whole deploy).
 - **Removals** delete the file and append a never-shrinking entry to `redirects.yml`.
 - `manifest.json` (committed) maps `page_id → {slug, path}` and drives the diff.
 

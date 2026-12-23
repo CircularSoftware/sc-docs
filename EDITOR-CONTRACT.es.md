@@ -30,7 +30,7 @@ cambiar el nombre del artículo, cambia el **Title**, nunca el **Slug**.
 
 ## Qué bloques SÍ se publican
 
-Encabezados, párrafos, listas (con viñetas o numeradas), imágenes, callouts, código,
+Encabezados, párrafos, listas (con viñetas o numeradas), imágenes, videos, callouts, código,
 citas, separadores y tablas.
 
 ## Qué bloques NO se publican
@@ -41,6 +41,12 @@ enlazadas. **Si parece un truco ingenioso, no aparecerá en el sitio.**
 ## Imágenes
 
 Pega las imágenes directamente en el cuerpo de la página. **No enlaces a Google Drive.**
+
+## Videos
+
+Sube el archivo a la página con el bloque **Video**, en formato `.mp4` y de hasta **25 MB**. Con un
+archivo más pesado el sitio entero no se publica hasta que lo cambies. También puedes pegar en ese
+bloque un enlace de YouTube o de Vimeo. Lo que escribas como leyenda aparece debajo del video.
 
 ## Para publicar
 

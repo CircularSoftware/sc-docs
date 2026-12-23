@@ -17,6 +17,7 @@ Exit codes:
 from __future__ import annotations
 
 import hashlib
+import html
 import io
 import json
 import os
@@ -26,7 +27,7 @@ import sys
 import time
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 import requests
 import yaml
@@ -104,7 +105,7 @@ COUNT_DROP_GATE = 0.20
 
 warnings: list[str] = []
 
-# Rehost failures for presigned Notion `file` URLs. Unlike `warnings`, these are fatal
+# Rehost failures for presigned Notion `file` URLs (images and videos). Unlike `warnings`, these are fatal
 # (brief §3.6): a presigned URL left in the output expires within the hour, so the page
 # would pass `mkdocs build --strict` and then break in production.
 rehost_failures: list[str] = []
@@ -363,13 +364,37 @@ FLATTEN_CHILDREN = {"column_list", "column", "synced_block", "toggle"}
 SKIP_BLOCKS = {"child_database", "embed", "bookmark", "link_preview", "button", "unsupported"}
 
 
+# A video hosted by these is played by their own player; the id is all the embed needs.
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
+VIMEO_HOSTS = {"vimeo.com", "www.vimeo.com", "player.vimeo.com"}
+VIDEO_EXTS = {".mp4", ".m4v", ".mov", ".webm"}
+
+
+def embed_url(url: str) -> str | None:
+    """The player URL of a YouTube or Vimeo video, or None for any other address."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    segments = [p for p in parts.path.split("/") if p]
+    if host in YOUTUBE_HOSTS:
+        video_id = (parse_qs(parts.query).get("v") or [""])[0]
+        if not video_id and segments and (host == "youtu.be" or segments[0] in ("embed", "shorts", "live")):
+            video_id = segments[-1]
+        # nocookie: a help article should not set YouTube's cookies until the reader presses play.
+        return f"https://www.youtube-nocookie.com/embed/{video_id}" if re.fullmatch(r"[\w-]{6,}", video_id) else None
+    if host in VIMEO_HOSTS:
+        video_id = next((p for p in segments if p.isdigit()), "")
+        return f"https://player.vimeo.com/video/{video_id}" if video_id else None
+    return None
+
+
 class BlockConverter:
-    """Walks Notion blocks into markdown, collecting image URLs to rehost."""
+    """Walks Notion blocks into markdown, collecting the image and video URLs to rehost."""
 
     def __init__(self, notion: Notion, resolve_href=None):
         self.n = notion
         self.resolve_href = resolve_href
         self.image_jobs: list[tuple[str, str]] = []  # (original_url, alt)
+        self.video_jobs: list[str] = []  # presigned Notion urls
 
     def _rich(self, rich: list[dict]) -> str:
         return rich_to_md(rich, self.resolve_href)
@@ -458,6 +483,13 @@ class BlockConverter:
                 # parte de ese <li>. Sin él, corta la lista y el paso siguiente vuelve a "1.".
                 out.append(f"{pad}![{alt}]({url})")
                 out.append("")
+        elif bt == "video":
+            video = self._video(data)
+            if video:
+                out.append(f"{pad}{video}")
+                out.append("")
+            else:
+                warn(f"video block without a url ({b.get('id')})")
         elif bt == "table":
             out.extend(self._table(b, data))
             out.append("")
@@ -476,6 +508,27 @@ class BlockConverter:
         url = ((data.get(kind) or {}).get("url", "")) if kind else ""
         alt = plain(data.get("caption", []))
         return url, alt, kind
+
+    def _video(self, data: dict) -> str:
+        """One line of HTML, so it stays whole inside a list step, a callout or the FAQ hub."""
+        url, caption, kind = self._image(data)  # same shape: caption + file | external
+        if not url:
+            return ""
+        label = html.escape(caption or "Video")
+        embed = embed_url(url) if kind == "external" else None
+        if embed:
+            player = (f'<iframe src="{html.escape(embed)}" title="{label}" loading="lazy" '
+                      'allow="fullscreen; picture-in-picture" allowfullscreen></iframe>')
+        elif kind == "file" or guess_ext(url) in VIDEO_EXTS:
+            if kind == "file":
+                self.video_jobs.append(url)
+            # #t: Safari on iPhone paints no first frame without it, only a black box.
+            player = (f'<video src="{html.escape(url)}#t=0.1" aria-label="{label}" '
+                      "controls playsinline preload=\"metadata\"></video>")
+        else:
+            return f"[{caption or 'Ver el video'}]({url})"
+        figcaption = f"<figcaption>{label}</figcaption>" if caption else ""
+        return f'<figure class="sc-video">{player}{figcaption}</figure>'
 
     def _table(self, block: dict, data: dict) -> list[str]:
         rows = self.n.block_children(block["id"])
@@ -566,6 +619,68 @@ def rehost_images(md: str, slug: str, jobs: list[tuple[str, str, str]], session:
                 continue
         md = md.replace(url, f"/{rel}")
     return md
+
+
+# --------------------------------------------------------------------------------------
+# Video rehosting — same reason as the images (Notion's urls die within the hour)
+# --------------------------------------------------------------------------------------
+# The files are NOT committed (.gitignore): the repo is public and keeps every version of a
+# file forever, and a set of videos weighs more than everything else in it. Each one is
+# downloaded once and kept between runs by the workflow's cache; a lost cache only means
+# downloading them again.
+VIDEOS_DIR = "assets/videos"
+VIDEO_MAX_BYTES = 25 * 1024 * 1024  # Cloudflare Pages refuses the whole deploy over a larger file
+
+
+class VideoTooLarge(Exception):
+    pass
+
+
+def download_video(url: str, dest: Path, session: requests.Session) -> None:
+    part = dest.with_name(dest.name + ".part")
+    try:
+        with session.get(url, timeout=60, stream=True) as r:
+            r.raise_for_status()
+            size = 0
+            with part.open("wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    size += len(chunk)
+                    if size > VIDEO_MAX_BYTES:
+                        raise VideoTooLarge(f"the video is over {VIDEO_MAX_BYTES >> 20} MB; upload a lighter one")
+                    f.write(chunk)
+        part.replace(dest)  # whole or absent: a cached half video would never be fetched again
+    finally:
+        part.unlink(missing_ok=True)
+
+
+def rehost_videos(md: str, slug: str, urls: list[str], session: requests.Session) -> str:
+    for url in urls:
+        digest = hashlib.sha256(url_without_query(url).encode()).hexdigest()[:12]
+        rel = f"{VIDEOS_DIR}/{slug}.{digest}{guess_ext(url) or '.mp4'}"
+        dest = DOCS / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        for attempt in range(len(RETRY_BACKOFF) + 1):
+            if dest.exists():
+                break
+            try:
+                download_video(url, dest, session)
+            except Exception as e:  # noqa: BLE001
+                if isinstance(e, VideoTooLarge) or attempt == len(RETRY_BACKOFF):
+                    _record_rehost_failure("file", slug, url, e)
+                    break
+                time.sleep(RETRY_BACKOFF[attempt])
+        if dest.exists():
+            md = md.replace(html.escape(url), f"/{rel}")
+    return md
+
+
+def prune_videos(bodies: list[str]) -> None:
+    """Delete the videos no article shows any more: a replaced one would be deployed forever."""
+    root = DOCS / VIDEOS_DIR
+    for f in sorted(root.iterdir()) if root.exists() else []:
+        if not any(f"/{VIDEOS_DIR}/{f.name}" in body for body in bodies):
+            f.unlink()
+            print(f"  removed video {f.name}")
 
 
 # --------------------------------------------------------------------------------------
@@ -833,6 +948,7 @@ def main() -> None:
     written_paths: set[Path] = set()
     by_category: dict[str, list[dict]] = {}
     faq_items: list[dict] = []
+    bodies: list[str] = []
 
     # Every published page's docs path, so links between articles leave Notion behind.
     # FAQ items have no page of their own: they live as anchors in the hub.
@@ -856,6 +972,8 @@ def main() -> None:
             die(f"published page '{a['title']}' ({a['slug']}) has an empty body", code=2)
 
         body = rehost_images(body, a["slug"], conv.image_jobs, images)
+        body = rehost_videos(body, a["slug"], conv.video_jobs, images)
+        bodies.append(body)
 
         # FAQ articles have no page of their own; they collect into the FAQ hub.
         if a.get("type") == "FAQ":
@@ -876,13 +994,14 @@ def main() -> None:
         by_category.setdefault(a["category_slug"], []).append(a)
         print(f"  wrote {rel}")
 
-    # ---- Sanity gate: presigned image rehost failed (brief §3.6) -------------------
+    # ---- Sanity gate: presigned file rehost failed (brief §3.6) --------------------
     # A `file` URL left in the output is valid at build time and dead within the hour.
     # Better no publish (the next cron retries; completed downloads are cached on disk)
     # than a page that breaks overnight. External-URL failures only warn.
     if rehost_failures:
         lines = "\n".join(f"  {f}" for f in rehost_failures)
-        die(f"image rehost failed for presigned Notion URL(s):\n{lines}", code=2)
+        die(f"rehost failed for presigned Notion URL(s):\n{lines}", code=2)
+    prune_videos(bodies)
 
     # FAQ hub (generated from all FAQ articles at once)
     generate_faq_hub(faq_items)
