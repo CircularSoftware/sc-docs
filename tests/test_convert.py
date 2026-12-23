@@ -305,6 +305,131 @@ def test_rehost_images_non_raster_kept_verbatim():
         check("gif bytes untouched", (Path(td) / rel).read_bytes() == gif)
 
 
+class StreamSession:
+    """Serves a body in chunks, as requests does with stream=True."""
+
+    def __init__(self, content, fail_first=False):
+        self.content, self.fail_first, self.calls = content, fail_first, 0
+
+    def get(self, url, timeout=None, stream=False):
+        self.calls += 1
+        if self.fail_first and self.calls == 1:
+            raise RuntimeError("transient")
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def raise_for_status(self):
+        pass
+
+    def iter_content(self, size):
+        for i in range(0, len(self.content), size):
+            yield self.content[i:i + size]
+
+
+NOTION_VIDEO = "https://s3.example.com/x/nueva-venta.mp4?X-Amz-Signature=abc&X-Amz-Date=1"
+
+
+def video(url, kind="file", caption="", **data):
+    return block("video", type=kind, caption=[rt(caption)] if caption else [], **{kind: {"url": url}}, **data)
+
+
+def rehost_video(session, md=None, urls=(NOTION_VIDEO,), slug="nueva-venta"):
+    """Runs rehost_videos in a throwaway docs folder: (markdown, {file name: bytes}, fatal failures)."""
+    import tempfile
+
+    if md is None:
+        md, _ = convert([video(NOTION_VIDEO, caption="Video: Registrar una venta")])
+    old_docs, old_backoff = sn.DOCS, sn.RETRY_BACKOFF
+    sn.RETRY_BACKOFF = (0, 0)
+    sn.rehost_failures.clear()
+    with tempfile.TemporaryDirectory() as td:
+        sn.DOCS = Path(td)
+        try:
+            out = sn.rehost_videos(md, slug, list(urls), session)
+        finally:
+            sn.DOCS, sn.RETRY_BACKOFF = old_docs, old_backoff
+        files = {p.name: p.read_bytes() for p in Path(td).rglob("*") if p.is_file()}
+    failures = list(sn.rehost_failures)
+    sn.rehost_failures.clear()
+    return out, files, failures
+
+
+def test_video_uploaded_to_notion_becomes_a_player():
+    md, conv = convert([video(NOTION_VIDEO, caption='Video: "Registrar" una venta')])
+    check("video player", "<video " in md and "controls playsinline" in md)
+    check("caption under the video", "<figcaption>Video: &quot;Registrar&quot; una venta</figcaption>" in md)
+    check("video job collected", conv.video_jobs == [NOTION_VIDEO])
+    check("one line, so it fits a list step or a callout", "\n" not in md)
+    out, files, failures = rehost_video(StreamSession(b"mp4 bytes"), md)
+    name = f"nueva-venta.{sn.hashlib.sha256(b'https://s3.example.com/x/nueva-venta.mp4').hexdigest()[:12]}.mp4"
+    check("file saved whole, no partial left", files == {name: b"mp4 bytes"})
+    check("player points at our file", f'src="/assets/videos/{name}#t=0.1"' in out)
+    check("no Notion url left", "s3.example.com" not in out and not failures)
+
+
+def test_video_inside_a_list_step_keeps_the_indent():
+    step = block("numbered_list_item", id="step", rich_text=[rt("paso")], has_children=True)
+    md, _ = convert([step], FakeNotion({"step": [video(NOTION_VIDEO)]}))
+    check("video indented under its step", '\n    <figure class="sc-video">' in md)
+
+
+def test_video_links():
+    youtube = "https://www.youtube-nocookie.com/embed/AeVLgKNBVMQ"
+    for url in ("https://youtu.be/AeVLgKNBVMQ?t=3", "https://www.youtube.com/watch?v=AeVLgKNBVMQ&t=3s",
+                "https://youtube.com/shorts/AeVLgKNBVMQ"):
+        md, conv = convert([video(url, "external")])
+        check(f"{url} -> youtube player", f'<iframe src="{youtube}"' in md and not conv.video_jobs)
+    md, _ = convert([video("https://vimeo.com/76979871", "external")])
+    check("vimeo player", '<iframe src="https://player.vimeo.com/video/76979871"' in md)
+    md, conv = convert([video("https://cdn.example.com/a.mp4", "external")])
+    check("external file played from its own address",
+          '<video src="https://cdn.example.com/a.mp4#t=0.1"' in md and not conv.video_jobs)
+    md, _ = convert([video("https://www.loom.com/share/abc", "external")])
+    check("any other page -> link", md == "[Ver el video](https://www.loom.com/share/abc)")
+
+
+def test_video_download_failures():
+    sess = StreamSession(b"ok", fail_first=True)
+    _, files, failures = rehost_video(sess)
+    check("video retried after a transient failure", sess.calls == 2 and len(files) == 1 and not failures)
+
+    _, files, failures = rehost_video(FailingSession())
+    check("video that never downloads is fatal", not files and len(failures) == 1 and "nueva-venta" in failures[0])
+    check("no signature in the report", "X-Amz" not in failures[0])
+
+    old_max, sn.VIDEO_MAX_BYTES = sn.VIDEO_MAX_BYTES, 4
+    try:
+        sess = StreamSession(b"12345")
+        _, files, failures = rehost_video(sess)
+    finally:
+        sn.VIDEO_MAX_BYTES = old_max
+    check("video too heavy for Cloudflare is fatal", not files and len(failures) == 1 and "lighter" in failures[0])
+    check("and is not asked for again", sess.calls == 1)
+
+
+def test_prune_videos():
+    import tempfile
+
+    old_docs = sn.DOCS
+    with tempfile.TemporaryDirectory() as td:
+        sn.DOCS = Path(td)
+        try:
+            sn.prune_videos([])  # no folder yet
+            root = Path(td) / sn.VIDEOS_DIR
+            root.mkdir(parents=True)
+            for name in ("a.111111111111.mp4", "a.222222222222.mp4"):
+                (root / name).write_bytes(b"x")
+            sn.prune_videos(['<video src="/assets/videos/a.222222222222.mp4#t=0.1">'])
+            check("only the shown video stays", [p.name for p in root.iterdir()] == ["a.222222222222.mp4"])
+        finally:
+            sn.DOCS = old_docs
+
+
 def test_table():
     rows = [
         {"type": "table_row", "id": "r1", "table_row": {"cells": [[rt("A")], [rt("B")]]}},

@@ -66,8 +66,13 @@ python scripts/emit_cloudflare.py
   image files are content-addressed on the *unsigned* URL so signatures don't churn diffs.
 - **Images** are downloaded and rehosted under `docs/assets/<slug>/` (Notion URLs expire
   in ~1h).
+- **Videos** uploaded to Notion are rehosted under `docs/assets/videos/<slug>.<hash>.<ext>`, for the
+  same reason. They are **not committed** (the repo is public and never forgets a file): the
+  workflow keeps them in its cache and downloads only the new ones. So a local build shows them
+  only after a local sync. A YouTube or Vimeo link becomes their player.
 - **Sanity gates** (exit 2, refuse to publish): duplicate slug, empty published body,
-  a changed slug on an existing page, or a >20% drop in article count.
+  a changed slug on an existing page, a >20% drop in article count, or an image or video that
+  could not be rehosted (a video over 25 MB counts: Cloudflare Pages refuses the whole deploy).
 - **Removals** delete the file and append a never-shrinking entry to `redirects.yml`.
 - `manifest.json` (committed) maps `page_id → {slug, path}` and drives the diff.
 
