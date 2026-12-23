@@ -124,5 +124,5 @@ hide:
 
 <p style="text-align:center; color:var(--sc-ink-3); font-size:.75rem; margin-top:2.5rem">
   ¿No encontrás lo que buscás? Escribilo con tus propias palabras en el buscador.<br>
-  Si aun así no aparece, escribinos: <a href="https://wa.me/59899551719">WhatsApp +598 99 551 719</a> o <a href="mailto:info@softwarecircular.com">info@softwarecircular.com</a>.
+  Si aun así no aparece, escribinos: <a href="https://wa.me/59899551719">WhatsApp +598 99 551 719</a> o <a href="mailto:hola@softwarecircular.com">hola@softwarecircular.com</a>.
 </p>
